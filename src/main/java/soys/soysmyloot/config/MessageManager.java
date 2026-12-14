@@ -23,7 +23,7 @@ public class MessageManager {
     private final SOYSMyLoot plugin;
     private final ConfigManager config;
     private FileConfiguration lang;
-    private String locale = "zh_cn";
+    private String locale = ConfigManager.DEFAULT_LOCALE;
 
     public MessageManager(SOYSMyLoot plugin, ConfigManager config) {
         this.plugin = plugin;
@@ -59,11 +59,11 @@ public class MessageManager {
         }
     }
 
-    /** 解析当前语言代码，默认 zh_cn */
+    /** 解析当前语言代码，默认 {@link ConfigManager#DEFAULT_LOCALE} */
     private String resolveLocale() {
         String loc = config != null ? config.getLocale() : null;
         if (loc == null || loc.trim().isEmpty()) {
-            return "zh_cn";
+            return ConfigManager.DEFAULT_LOCALE;
         }
         return loc.trim().toLowerCase();
     }
@@ -72,9 +72,9 @@ public class MessageManager {
         String resourcePath = "language/" + loc + ".yml";
         try (InputStream stream = plugin.getResource(resourcePath)) {
             if (stream == null) {
-                // 请求的语言 jar 内没有，回退到 zh_cn
-                if (!"zh_cn".equals(loc)) {
-                    return loadInternalDefaults("zh_cn");
+                // 请求的语言 jar 内没有，回退到默认语言
+                if (!ConfigManager.DEFAULT_LOCALE.equals(loc)) {
+                    return loadInternalDefaults(ConfigManager.DEFAULT_LOCALE);
                 }
                 return null;
             }

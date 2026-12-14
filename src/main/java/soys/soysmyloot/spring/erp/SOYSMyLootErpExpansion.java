@@ -35,7 +35,12 @@ import java.util.List;
  * {@code /web/plugins/SOYSMyLoot-ERP}（无任何插件托管），故覆写为 owner 插件名。</p>
  *
  * <p><b>菜单 URL</b>：默认 pageDirRoot = {@code pageRoot + "/" + NameSafe.path("SOYSMyLoot-ERP")}
- * = {@code /web/plugins/SOYSMyLoot/soysmylooterp}，与前端 wujieRoutes 顶层段一致。</p>
+ * = {@code /web/plugins/SOYSMyLoot/soysmylooterp}，与前端 {@code soysContext.moduleRoot} 一致。</p>
+ *
+ * <p><b>契约下发（SOYSHTTPOverMC 1.5.0+）</b>：本类继承 {@code McerpExpansion}，其
+ * {@code contractFields()} 会把本模块的 {@code erpModuleId}（SOYSMyLoot-ERP）与
+ * {@code erpModuleRoot}（/soysmylooterp）写入 {@code __SOYS_CONTEXT__.js}，
+ * 前端据此确定模块路由根，不再按 owner 插件名（SOYSMyLoot）反推。</p>
  */
 public final class SOYSMyLootErpExpansion extends McerpExpansion {
 

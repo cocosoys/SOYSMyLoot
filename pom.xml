@@ -164,7 +164,7 @@
         </dependency>
 
         <!-- ================================================================
-             SOYSHTTPOverMC（HTTP-over-MC 网关，1.4.1 core）+ MCERP（ERP 中控宿主）
+             SOYSHTTPOverMC（HTTP-over-MC 网关，1.5.0 core）+ MCERP（ERP 中控宿主）
              ================================================================
              依赖已通过 mvn install 安装到本地仓库，Maven 按 GAV 直接解析，无需
              systemPath。运行时由服务器提供（SOYSMyLoot 以 softdepend 引入），编译期
@@ -176,14 +176,14 @@
         <dependency>
             <groupId>com.github.cocosoys.mc</groupId>
             <artifactId>MCERP</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.5.0</version>
             <scope>provided</scope>
         </dependency>
-        <!-- SOYSHTTPOverMC：注解式 API / 页面托管 / 鉴权 / 数据层运维门面（1.4.1 core） -->
+        <!-- SOYSHTTPOverMC：注解式 API / 页面托管 / 鉴权 / 数据层运维门面（1.5.0 core） -->
         <dependency>
             <groupId>com.github.cocosoys.mc</groupId>
             <artifactId>soyshttpovermc-core</artifactId>
-            <version>1.4.1</version>
+            <version>1.5.0</version>
             <scope>provided</scope>
         </dependency>
         <!-- Lombok：编译期注解处理（ERP 模块日志 / VO），不打包 -->

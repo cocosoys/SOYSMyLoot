@@ -26,6 +26,13 @@ import java.util.logging.Level;
  */
 public class ConfigManager {
 
+    /**
+     * 默认语言代码的<b>唯一事实源</b>。
+     * <p>config.yml 未配置 / 配置为空 / 语言包缺失时的回退值统一引用本常量，
+     * 不再在 ConfigManager 与 MessageManager 内各自重复字面量。</p>
+     */
+    public static final String DEFAULT_LOCALE = "zh_cn";
+
     private final JavaPlugin plugin;
 
     // ---- config.yml 原始对象（保留供 storage 后端读取 storage.backends.*）----
@@ -66,7 +73,7 @@ public class ConfigManager {
     private boolean seasonKeepClaims;
 
     // ---- 多语言 ----
-    private String locale = "zh_cn";
+    private String locale = DEFAULT_LOCALE;
 
     // ---- ERP 后台基地址（/monthly 指令拼月卡链接用） ----
     private String erpBaseUrl = "";
@@ -165,9 +172,9 @@ public class ConfigManager {
         seasonPeriodHours = ss != null ? ss.getInt("period-hours", 168) : 168;
         seasonKeepClaims = ss != null ? ss.getBoolean("keep-claims", true) : true;
 
-        locale = rawConfig.getString("locale", "zh_cn");
+        locale = rawConfig.getString("locale", DEFAULT_LOCALE);
         if (locale == null || locale.trim().isEmpty()) {
-            locale = "zh_cn";
+            locale = DEFAULT_LOCALE;
         }
         locale = locale.trim().toLowerCase();
     }
@@ -491,7 +498,7 @@ public class ConfigManager {
         return seasonKeepClaims;
     }
 
-    /** 当前语言（Locale），默认 zh_CN */
+    /** 当前语言（Locale），默认 {@link #DEFAULT_LOCALE} */
     public String getLocale() {
         return locale;
     }
