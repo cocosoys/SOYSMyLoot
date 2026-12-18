@@ -164,7 +164,7 @@
         </dependency>
 
         <!-- ================================================================
-             SOYSHTTPOverMC（HTTP-over-MC 网关，1.5.0 core）+ MCERP（ERP 中控宿主）
+             SOYSHTTPOverMC（HTTP-over-MC 网关，1.5.2 core）+ MCERP（ERP 中控宿主）
              ================================================================
              依赖已通过 mvn install 安装到本地仓库，Maven 按 GAV 直接解析，无需
              systemPath。运行时由服务器提供（SOYSMyLoot 以 softdepend 引入），编译期
@@ -176,14 +176,25 @@
         <dependency>
             <groupId>com.github.cocosoys.mc</groupId>
             <artifactId>MCERP</artifactId>
-            <version>1.5.0</version>
+            <version>1.5.2</version>
             <scope>provided</scope>
+            <exclusions>
+                <!-- MCERP 的 pom 以 system 作用域传递依赖 soyshttpovermc:${soys.version}（相对 systemPath
+                     ../SOYSHTTPOverMC/core/target/SOYSHTTPOverMC-1_12-*.jar，按消费方 basedir 解析）。
+                     本插件已直接依赖 soyshttpovermc-core:1.5.2，排除它可避免同一批框架类在编译期
+                     classpath 上重复出现，也摆脱对相对路径 jar 的隐式依赖；1.5.0 时代该传递依赖
+                     曾命中旧版类覆盖新 API（registerDeclaredPages/declarePage），故保持排除。 -->
+                <exclusion>
+                    <groupId>com.github.cocosoys.mc</groupId>
+                    <artifactId>soyshttpovermc</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
-        <!-- SOYSHTTPOverMC：注解式 API / 页面托管 / 鉴权 / 数据层运维门面（1.5.0 core） -->
+        <!-- SOYSHTTPOverMC：注解式 API / 页面托管 / 鉴权 / 数据层运维门面（1.5.2 core） -->
         <dependency>
             <groupId>com.github.cocosoys.mc</groupId>
             <artifactId>soyshttpovermc-core</artifactId>
-            <version>1.5.0</version>
+            <version>1.5.2</version>
             <scope>provided</scope>
         </dependency>
         <!-- Lombok：编译期注解处理（ERP 模块日志 / VO），不打包 -->

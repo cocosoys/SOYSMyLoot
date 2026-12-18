@@ -70,4 +70,22 @@ public class SOYSMyLootExpansion extends SoysExpansion {
     protected String resourceRoot() {
         return "dist";
     }
+
+    /**
+     * 扩展声明页（SOYSHTTPOverMC 1.5.2+）：申报由前端 vue-router 承接、非物理文件的可打开页面，
+     * 供 {@code /soyshttp pages} 检索展示（不参与内容伺服 / 缓存 / 权限判定）。
+     *
+     * <p>本插件在此之前已托管 {@code dist}：{@code /m} 为玩家侧月卡页
+     * （{@code /monthly} 指令签发一次性 token 后拼出 {@code /web/plugins/SOYSMyLoot/m?token=…}），
+     * {@code /index} 为管理后台首页（欢迎页，访问 {@code /web/plugins/SOYSMyLoot/} 后重定向到此）。</p>
+     *
+     * <p>ERP 菜单页（{@code /soysmylooterp/*}）归属
+     * {@link soys.soysmyloot.spring.erp.SOYSMyLootErpExpansion}，由其在自身
+     * {@code registerDeclaredPages()} 声明，避免两处重复维护。</p>
+     */
+    @Override
+    protected void registerDeclaredPages() {
+        declarePage("/m", "玩家侧月卡页（/monthly 一次性 token 落地页）");
+        declarePage("/index", "管理后台首页（ERP 欢迎页）");
+    }
 }
