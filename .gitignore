@@ -1,5 +1,7 @@
 .i*/
 .w*/
+*.iml
 target/
+dependency-reduced-pom.xml
 TODO.md
 docs/*

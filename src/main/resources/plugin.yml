@@ -12,8 +12,8 @@ depend: [PlaceholderAPI]
 #   SOYSLinkTeam        -> 队伍/公会共享伤害（tracking.scope: team）
 #   MythicMobs          -> 按内部名匹配自定义怪物（monsters.yml 的 mythic 字段）
 #   WorldGuard          -> 区域追踪限制（tracking.regions）
-#   SOYSHTTPOverMC      -> HTTP-over-MC 网关（注解式 API / 鉴权 / 数据层运维）
-#   MCERP               -> ERP 中控宿主（SOYSMyLoot 以其 McerpExpansion 模块形态接入 Web 后台）
+#   SOYSHTTPOverMC      -> HTTP-over-MC 网关（普通扩展 SOYSMyLoot：玩家月卡页 + 玩家端点）
+#   MCERP               -> ERP 中控宿主（扩展 SOYSMyLoot-ERP 以 McerpExpansion 模块形态接入 ERP 后台）
 softdepend: [Vault, PlayerPoints, SOYSLinkTeam, MythicMobs, WorldGuard, SOYSHTTPOverMC, MCERP]
 
 commands:
