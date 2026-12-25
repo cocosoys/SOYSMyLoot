@@ -10,11 +10,31 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      # 与 build.yml 保持一致：锁定与测试服 1.5.2 运行字节码一致的 core 提交及当前 MCERP 1.5.2 提交。
+      SOYS_CORE_REF: fe34103253cf5be870a3452e312cb3edc83a9168
+      MCERP_REF: a0ac7541f512b50188e12d971d377377cdacd5e9
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # MCERP 的 pom 通过 ${project.basedir}/../SOYSHTTPOverMC/core/target/... systemPath 引用 core，
+      # 因此两个依赖仓库必须放在同一父目录（.ci-deps）下保持平级。
+      - name: Checkout SOYSHTTPOverMC (core dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: cocosoys/SOYSHTTPOverMC
+          ref: ${{ env.SOYS_CORE_REF }}
+          path: .ci-deps/SOYSHTTPOverMC
+
+      - name: Checkout MCERP (ERP host dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: cocosoys/MCERP
+          ref: ${{ env.MCERP_REF }}
+          path: .ci-deps/MCERP
 
       - name: Set up JDK 8
         uses: actions/setup-java@v5
@@ -22,6 +42,22 @@ jobs:
           java-version: '8'
           distribution: 'temurin'
           cache: maven
+
+      - name: Install SOYS core & MCERP to local Maven repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            cd .ci-deps/SOYSHTTPOverMC
+            mvn -B -ntp -N install -DskipTests -Dgpg.skip=true
+            mvn -B -ntp -pl common install -DskipTests -Dgpg.skip=true
+            mvn -B -ntp -pl core install -DskipTests -Dgpg.skip=true
+            test -f core/target/SOYSHTTPOverMC-1_12-1.5.2.jar
+          )
+          (
+            cd .ci-deps/MCERP
+            mvn -B -ntp install -DskipTests -Dgpg.skip=true
+          )
 
       - name: Maven build package
         run: mvn clean package -DskipTests
